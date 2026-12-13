@@ -1,0 +1,11 @@
+services:
+  processor:
+    build: ./processor
+  api:
+    build: ./api
+    environment: {PROCESSOR_URL: "http://processor:8000"}
+    depends_on: [processor]
+  web:
+    build: ./web
+    depends_on: [api]
+    ports: ["3000:3000"]
